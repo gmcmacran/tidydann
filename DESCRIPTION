@@ -1,6 +1,6 @@
 Package: tidydann
 Title: Add the 'dann' Model and the 'sub_dann' Model to the 'tidymodels' Ecosystem
-Version: 1.0.2.9000
+Version: 1.1.0
 Authors@R:
     person("Greg", "McMahan", , "gmcmacran@gmail.com", role = c("aut", "cre"))
 Description: Provides model specifications and tuning parameters that make the
