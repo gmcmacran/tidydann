@@ -1,3 +1,10 @@
+# tidydann (development version)
+* Added the torch_dann and torch_sub_dann engines, which fit the same models
+  with the optional 'torchdann' package and predict with 'torch' on a CPU or
+  GPU. They accept the engine arguments `device` and `batch_size`.
+* Setting weighted, sphere, or num_comp with the torch_dann engine is an error,
+  as with the dann engine.
+
 # tidydann 1.0.2
 * Update required version of dann to get updated fitting algorithm.
 * Setting weighted, sphere, or num_comp with the dann engine is now an error

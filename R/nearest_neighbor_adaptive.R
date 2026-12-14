@@ -26,14 +26,29 @@
 #' neighborhood is elongated along class boundaries and shrunk in the orthogonal
 #' direction.
 #'
-#' Two engines are available. The dann engine fits [dann::dann()] and uses
-#' neighbors, neighborhood, and matrix_diagonal. The sub_dann engine fits
-#' [dann::sub_dann()], which first projects the predictors onto a lower
-#' dimensional subspace and then fits dann there. It uses every argument.
-#' Setting weighted, sphere, or num_comp with the dann engine is an error.
+#' Four engines are available:
 #'
-#' Prediction is parallelized. See [tidydann_set_threads()] to control how many
-#' threads are used.
+#' * `dann` (the default backend) fits [dann::dann()] and uses neighbors,
+#'   neighborhood, and matrix_diagonal.
+#' * `sub_dann` fits [dann::sub_dann()], which first projects the predictors
+#'   onto a lower dimensional subspace and then fits dann there. It uses every
+#'   argument.
+#' * `torch_dann` and `torch_sub_dann` are the same models fit with
+#'   [torchdann::dann()] and [torchdann::sub_dann()], which predict with
+#'   'torch' on a CPU or GPU. They take the same arguments as `dann` and
+#'   `sub_dann`. The torchdann package is optional and must be installed to use
+#'   them.
+#'
+#' Setting weighted, sphere, or num_comp with the dann or torch_dann engine is
+#' an error.
+#'
+#' The torch engines also accept the engine arguments `device` (`"auto"`,
+#' `"cpu"`, `"cuda"`, `"cuda:<n>"`, or `"mps"`) and `batch_size`, for example
+#' `set_engine("torch_dann", device = "cuda")`. See [torchdann::dann()].
+#'
+#' Prediction is parallelized. For the dann and sub_dann engines, see
+#' [tidydann_set_threads()] to control how many threads are used. For the torch
+#' engines, CPU threads are controlled by [torchdann::dann_set_threads()].
 #'
 #' @examples
 #'
@@ -146,9 +161,11 @@ update.nearest_neighbor_adaptive <- function(object, parameters = NULL,
 #' @export
 check_args.nearest_neighbor_adaptive <- function(object,
                                                  call = rlang::caller_env()) {
-  if (identical(object$engine, "dann")) {
-    # The dann engine has no counterpart for these, so parsnip would
-    # otherwise drop them without saying anything.
+  # The dann and torch_dann engines have no counterpart for these, so parsnip
+  # would otherwise drop them without saying anything.
+  sub_engines <- c(dann = "sub_dann", torch_dann = "torch_sub_dann")
+  engine <- object$engine
+  if (isTRUE(engine %in% names(sub_engines))) {
     unusable <- c("weighted", "sphere", "num_comp")
     is_set <- !vapply(
       object$args[unusable], parsnip::null_value, logical(1)
@@ -157,9 +174,10 @@ check_args.nearest_neighbor_adaptive <- function(object,
     if (length(unused) > 0) {
       rlang::abort(
         paste0(
-          "The following argument(s) are not used by the 'dann' engine: ",
-          paste0(unused, collapse = ", "), ". ",
-          "They are only available for the 'sub_dann' engine."
+          "The following argument(s) are not used by the '", engine,
+          "' engine: ", paste0(unused, collapse = ", "), ". ",
+          "They are only available for the '", sub_engines[[engine]],
+          "' engine."
         ),
         call = call
       )

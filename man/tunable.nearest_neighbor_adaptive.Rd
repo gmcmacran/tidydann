@@ -21,7 +21,7 @@ Returns information on potential hyper-parameters that can be
 optimized.
 }
 \details{
-The result depends on the engine. The dann engine does not use
-weighted, sphere, or num_comp, so those are omitted for it. When no engine
-has been set, every parameter is returned.
+The result depends on the engine. The dann and torch_dann engines
+do not use weighted, sphere, or num_comp, so those are omitted for them.
+When no engine has been set, every parameter is returned.
 }

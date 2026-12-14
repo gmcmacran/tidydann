@@ -53,14 +53,30 @@ neighbors where the shape of the neighborhood is data driven. The
 neighborhood is elongated along class boundaries and shrunk in the orthogonal
 direction.
 
-Two engines are available. The dann engine fits \code{\link[dann:dann]{dann::dann()}} and uses
-neighbors, neighborhood, and matrix_diagonal. The sub_dann engine fits
-\code{\link[dann:sub_dann]{dann::sub_dann()}}, which first projects the predictors onto a lower
-dimensional subspace and then fits dann there. It uses every argument.
-Setting weighted, sphere, or num_comp with the dann engine is an error.
+Four engines are available:
+\itemize{
+\item \code{dann} (the default backend) fits \code{\link[dann:dann]{dann::dann()}} and uses neighbors,
+neighborhood, and matrix_diagonal.
+\item \code{sub_dann} fits \code{\link[dann:sub_dann]{dann::sub_dann()}}, which first projects the predictors
+onto a lower dimensional subspace and then fits dann there. It uses every
+argument.
+\item \code{torch_dann} and \code{torch_sub_dann} are the same models fit with
+\code{\link[torchdann:dann]{torchdann::dann()}} and \code{\link[torchdann:sub_dann]{torchdann::sub_dann()}}, which predict with
+'torch' on a CPU or GPU. They take the same arguments as \code{dann} and
+\code{sub_dann}. The torchdann package is optional and must be installed to use
+them.
+}
 
-Prediction is parallelized. See \code{\link[=tidydann_set_threads]{tidydann_set_threads()}} to control how many
-threads are used.
+Setting weighted, sphere, or num_comp with the dann or torch_dann engine is
+an error.
+
+The torch engines also accept the engine arguments \code{device} (\code{"auto"},
+\code{"cpu"}, \code{"cuda"}, \code{"cuda:<n>"}, or \code{"mps"}) and \code{batch_size}, for example
+\code{set_engine("torch_dann", device = "cuda")}. See \code{\link[torchdann:dann]{torchdann::dann()}}.
+
+Prediction is parallelized. For the dann and sub_dann engines, see
+\code{\link[=tidydann_set_threads]{tidydann_set_threads()}} to control how many threads are used. For the torch
+engines, CPU threads are controlled by \code{\link[torchdann:dann_set_threads]{torchdann::dann_set_threads()}}.
 }
 \examples{
 

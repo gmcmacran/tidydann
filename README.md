@@ -31,6 +31,12 @@ engine:
 Calculations are done in C++ with RcppArmadillo. If R is built with
 OpenMP support, they are multithreaded.
 
+The same two models can also be fit with the optional
+[torchdann](https://github.com/gmcmacran/torchdann) package, which
+predicts with torch on a CPU or GPU. Install torchdann, then use engine
+torch_dann or torch_sub_dann. They take the same arguments as dann and
+sub_dann, plus the engine arguments `device` and `batch_size`.
+
 ## Example 1: fit and predict with dann
 
 In this example, data is simulated. The overall trend is a circle inside
@@ -219,4 +225,25 @@ final_model |>
 #>   .metric .estimator .estimate
 #>   <chr>   <chr>          <dbl>
 #> 1 roc_auc binary         0.985
+```
+
+## Example 3: the torch engines
+
+With torchdann installed, swap the engine. `device = "auto"` (the
+default) picks CUDA, then MPS, then the CPU each time the model
+predicts.
+
+``` r
+model <- nearest_neighbor_adaptive(neighbors = 5, neighborhood = 50, matrix_diagonal = 1) |>
+  set_engine("torch_dann", device = "cpu") |>
+  fit(formula = Y ~ X1 + X2, data = train)
+
+model |>
+  predict(new_data = test, type = "prob") |>
+  bind_cols(test |> select(Y)) |>
+  roc_auc(truth = Y, event_level = "first", .pred_1)
+#> # A tibble: 1 × 3
+#>   .metric .estimator .estimate
+#>   <chr>   <chr>          <dbl>
+#> 1 roc_auc binary         0.987
 ```
