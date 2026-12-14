@@ -150,8 +150,8 @@ update.nearest_neighbor_adaptive <- function(object, parameters = NULL,
 }
 
 #' @title Check arguments of a model specification.
-#' @description Errors when main arguments are set that the selected engine
-#' cannot use. Called by parsnip during fit().
+#' @description Errors when main arguments or engine arguments are set that
+#' the selected engine cannot use. Called by parsnip during fit().
 #' @param object A model specification.
 #' @param call The environment used for error reporting.
 #' @return The model specification, invisibly.
@@ -177,6 +177,24 @@ check_args.nearest_neighbor_adaptive <- function(object,
           "The following argument(s) are not used by the '", engine,
           "' engine: ", paste0(unused, collapse = ", "), ". ",
           "They are only available for the '", sub_engines[[engine]],
+          "' engine."
+        ),
+        call = call
+      )
+    }
+  }
+
+  # device and batch_size belong to the torch engines. dann would reject them
+  # too, but with a generic "`...` must be empty" error.
+  torch_engines <- c(dann = "torch_dann", sub_dann = "torch_sub_dann")
+  if (isTRUE(engine %in% names(torch_engines))) {
+    torch_only <- intersect(names(object$eng_args), c("device", "batch_size"))
+    if (length(torch_only) > 0) {
+      rlang::abort(
+        paste0(
+          "The following engine argument(s) are not used by the '", engine,
+          "' engine: ", paste0(torch_only, collapse = ", "), ". ",
+          "They are only available for the '", torch_engines[[engine]],
           "' engine."
         ),
         call = call

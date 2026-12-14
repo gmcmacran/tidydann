@@ -15,7 +15,7 @@
 The model specification, invisibly.
 }
 \description{
-Errors when main arguments are set that the selected engine
-cannot use. Called by parsnip during fit().
+Errors when main arguments or engine arguments are set that
+the selected engine cannot use. Called by parsnip during fit().
 }
 \keyword{internal}

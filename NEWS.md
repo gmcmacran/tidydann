@@ -4,6 +4,8 @@
   GPU. They accept the engine arguments `device` and `batch_size`.
 * Setting weighted, sphere, or num_comp with the torch_dann engine is an error,
   as with the dann engine.
+* Setting the torch engine arguments `device` or `batch_size` with the dann or
+  sub_dann engine is now an error that points to the matching torch engine.
 
 # tidydann 1.0.2
 * Update required version of dann to get updated fitting algorithm.

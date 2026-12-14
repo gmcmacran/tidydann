@@ -57,6 +57,58 @@ test_that("engine arguments are passed to torchdann", {
   expect_equal(rlang::eval_tidy(call$k), 3)
 })
 
+test_that("dann engines error on torch only engine arguments", {
+  expect_error(
+    check_args(
+      nearest_neighbor_adaptive() |> set_engine("dann", device = "cpu")
+    ),
+    "not used by the 'dann' engine: device\\. .*'torch_dann' engine"
+  )
+  expect_error(
+    check_args(
+      nearest_neighbor_adaptive() |> set_engine("dann", batch_size = 7)
+    ),
+    "not used by the 'dann' engine: batch_size\\. .*'torch_dann' engine"
+  )
+  expect_error(
+    check_args(
+      nearest_neighbor_adaptive() |> set_engine("sub_dann", device = "cpu")
+    ),
+    "not used by the 'sub_dann' engine: device\\. .*'torch_sub_dann' engine"
+  )
+  expect_error(
+    check_args(
+      nearest_neighbor_adaptive() |>
+        set_engine("sub_dann", device = "cpu", batch_size = 7)
+    ),
+    "'sub_dann' engine: device, batch_size\\. .*'torch_sub_dann' engine"
+  )
+})
+
+test_that("fitting the dann engine with a torch argument errors", {
+  expect_error(
+    nearest_neighbor_adaptive(neighbors = 3) |>
+      set_engine("dann", device = "cpu") |>
+      fit(Class ~ A + B, data = two_class_dat),
+    "torch_dann"
+  )
+})
+
+test_that("torch engines accept their engine arguments", {
+  expect_no_error(
+    check_args(
+      nearest_neighbor_adaptive() |>
+        set_engine("torch_dann", device = "cpu", batch_size = 7)
+    )
+  )
+  expect_no_error(
+    check_args(
+      nearest_neighbor_adaptive() |>
+        set_engine("torch_sub_dann", device = "cpu", batch_size = 7)
+    )
+  )
+})
+
 ###############################################
 # torch_dann
 ###############################################
