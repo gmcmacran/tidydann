@@ -114,9 +114,9 @@ sphere <- function(values = c("mcd", "mve", "classical", "none")) {
 #' @return A tibble with a column for the parameter name, information on the
 #' default method for generating a corresponding parameter object, the source of
 #' the parameter (e.g. "recipe", etc.), and the component within the source.
-#' @details The result depends on the engine. The dann engine does not use
-#' weighted, sphere, or num_comp, so those are omitted for it. When no engine
-#' has been set, every parameter is returned.
+#' @details The result depends on the engine. The dann and torch_dann engines
+#' do not use weighted, sphere, or num_comp, so those are omitted for them.
+#' When no engine has been set, every parameter is returned.
 #' @importFrom generics tunable
 #' @export
 tunable.nearest_neighbor_adaptive <- function(x, ...) {
@@ -138,8 +138,8 @@ tunable.nearest_neighbor_adaptive <- function(x, ...) {
     component_id = "main"
   )
 
-  # The dann engine only registers these three main arguments.
-  if (identical(x$engine, "dann")) {
+  # The dann and torch_dann engines only register these three main arguments.
+  if (isTRUE(x$engine %in% c("dann", "torch_dann"))) {
     usable <- c("neighbors", "neighborhood", "matrix_diagonal")
     res <- res[res$name %in% usable, ]
   }

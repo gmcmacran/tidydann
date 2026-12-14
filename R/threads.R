@@ -1,8 +1,9 @@
 #' @title Control the number of threads tidydann uses
 #'
 #' @description Get and set the number of threads the dann and sub_dann
-#' engines use when predicting. These are thin wrappers around
-#' [dann::dann_set_threads()], [dann::dann_get_threads()], and
+#' engines use when predicting. The torch_dann and torch_sub_dann engines are
+#' not affected; use [torchdann::dann_set_threads()] for them. These are thin
+#' wrappers around [dann::dann_set_threads()], [dann::dann_get_threads()], and
 #' [dann::dann_has_openmp()].
 #' @param n The number of threads to use. A positive whole number, or NULL to
 #' restore the default.

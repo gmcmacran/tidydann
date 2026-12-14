@@ -21,10 +21,14 @@
     if (!registered) {
       make_nearest_neighbor_adaptive_dann()
       make_nearest_neighbor_adaptive_sub_dann()
+      make_nearest_neighbor_adaptive_torch_dann()
+      make_nearest_neighbor_adaptive_torch_sub_dann()
     }
   } else {
     make_nearest_neighbor_adaptive_dann()
     make_nearest_neighbor_adaptive_sub_dann()
+    make_nearest_neighbor_adaptive_torch_dann()
+    make_nearest_neighbor_adaptive_torch_sub_dann()
   }
 }
 

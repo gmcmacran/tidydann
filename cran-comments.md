@@ -15,6 +15,4 @@ None
 
 ## Updates
 
-Control threads and respect CRAN policy.
-Require dann version that improved fitting algorithm.
-Setting sub_dann parameters with dann engine now errors.
+Add torchdann as optional engine.

@@ -24,8 +24,9 @@ use. \code{tidydann_has_openmp} returns TRUE if dann was compiled with OpenMP.
 }
 \description{
 Get and set the number of threads the dann and sub_dann
-engines use when predicting. These are thin wrappers around
-\code{\link[dann:dann_set_threads]{dann::dann_set_threads()}}, \code{\link[dann:dann_set_threads]{dann::dann_get_threads()}}, and
+engines use when predicting. The torch_dann and torch_sub_dann engines are
+not affected; use \code{\link[torchdann:dann_set_threads]{torchdann::dann_set_threads()}} for them. These are thin
+wrappers around \code{\link[dann:dann_set_threads]{dann::dann_set_threads()}}, \code{\link[dann:dann_set_threads]{dann::dann_get_threads()}}, and
 \code{\link[dann:dann_set_threads]{dann::dann_has_openmp()}}.
 }
 \details{

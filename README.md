@@ -25,11 +25,20 @@ package into the tidymodels ecosystem. Both models share a single model
 specification, `nearest_neighbor_adaptive()`, and are selected by
 engine:
 
-- dann -\> `nearest_neighbor_adaptive()` with engine dann.
-- sub_dann -\> `nearest_neighbor_adaptive()` with engine sub_dann.
+- dann model -\> `nearest_neighbor_adaptive()` with the “dann” engine.
+- sub_dann model -\> `nearest_neighbor_adaptive()` with the “sub_dann”
+  engine.
 
-Calculations are done in C++ with RcppArmadillo. If R is built with
-OpenMP support, they are multithreaded.
+The same two models can also be fit with the optional
+[torchdann](https://github.com/gmcmacran/torchdann) package which
+predicts using torch so that calculations run on a CPU or GPU. They take
+the same arguments as dann and sub_dann, plus the engine arguments
+`device` and `batch_size`.
+
+- dann model -\> `nearest_neighbor_adaptive()` with the “torch_dann”
+  engine.
+- sub_dann model -\> `nearest_neighbor_adaptive()` with the
+  “torch_sub_dann” engine.
 
 ## Example 1: fit and predict with dann
 

@@ -35,7 +35,7 @@ test <- testing(split)
 ###############################################
 
 
-test_entire_ecosystem <- function(test_case) {
+test_entire_ecosystem <- function(test_case, torch = FALSE) {
   set.seed(1)
 
   if (test_case == 1) {
@@ -44,7 +44,7 @@ test_entire_ecosystem <- function(test_case) {
       neighborhood = tune(),
       matrix_diagonal = tune()
     ) |>
-      set_engine("dann") |>
+      set_engine(if (torch) "torch_dann" else "dann") |>
       set_mode("classification")
 
     finalized_neighborhood <- neighborhood() |> get_n_frac(train, frac = .5)
@@ -65,7 +65,7 @@ test_entire_ecosystem <- function(test_case) {
         sphere = tune(),
         num_comp = tune()
       ) |>
-      set_engine("sub_dann") |>
+      set_engine(if (torch) "torch_sub_dann" else "sub_dann") |>
       set_mode("classification")
 
     finalized_neighborhood <- neighborhood() |> get_n_frac(train, frac = .5)
@@ -118,4 +118,20 @@ test_that("No errors?", {
 ###############################################
 test_that("No errors?", {
   expect_no_error(test_entire_ecosystem(2))
+})
+
+###############################################
+# torch_dann
+###############################################
+test_that("No errors?", {
+  skip_if_no_torchdann()
+  expect_no_error(test_entire_ecosystem(1, torch = TRUE))
+})
+
+###############################################
+# torch_sub_dann
+###############################################
+test_that("No errors?", {
+  skip_if_no_torchdann()
+  expect_no_error(test_entire_ecosystem(2, torch = TRUE))
 })
